@@ -1,6 +1,6 @@
 SQLBuilder is one of the fantastic parts in abacus-util. Writing and maintaining mass of SQL statements in String used to be a big trouble in the development of a lot of backend applications. SQLBuild turns it into a pleasure to write much more readable/maintainable SQL with the concise APIs. Let's experience it by a few of examples:
 ```java
-String sql = E.select("id", "firstName", "lastName").from("account").where(L.eq("id", 1)).sql();
+String sql = SCSB.select("id", "firstName", "lastName").from("account").where(L.eq("id", 1)).sql();
 // sql: SELECT id AS "id", first_name AS "firstName", last_name AS "lastName" FROM account WHERE id = 1
 sqlExecutor.query(sql).println();
 
@@ -34,7 +34,7 @@ sqlExecutor.query(sql, 1).println();
 Or use the class directly:
 
 ```java
-String sql = NE.selectFrom(Account.class).where(eq(ID)).sql();
+String sql = NSC.selectFrom(Account.class).where(eq(ID)).sql();
 // sql: SELECT id AS "id", gui AS "gui", first_name AS "firstName", last_name AS "lastName", status AS "status", last_update_time AS "lastUpdateTime", create_time AS "createTime", devices AS "devices" FROM account WHERE id = :id
 ```
 Here is the performance test:
